@@ -1,0 +1,34 @@
+# Shared Verrun settings for the Gradle pilot.
+schema_version = 2
+project = "verrun-gradle-demo"
+
+[quality]
+diff = ["git", "diff", "--check"]
+build_directories = ["build", ".gradle"]
+
+[quality.red]
+argv = ["sh", "gradlew", "--console=plain", "clean", "test", "--tests", "{suite}"]
+java = 21
+reports = "build/test-results/test/TEST-*.xml"
+failure_types = ["org.opentest4j.AssertionFailedError", "java.lang.AssertionError"]
+suite = "the fully qualified JUnit class, package.ClassName"
+assertion = "a JUnit Jupiter assertion"
+example = 'assertEquals(expected, actual, "{marker} reason")'
+
+[[quality.checks]]
+name = "GRADLE"
+argv = ["sh", "gradlew", "--console=plain", "clean", "test"]
+java = 21
+reports = { tests = "build/test-results/test/TEST-*.xml" }
+
+[workspace]
+files = ["README.md", "AGENTS.md", "ROADMAP.md", "build.gradle.kts", "settings.gradle.kts", "gradlew", "gradlew.bat"]
+prefixes = ["gradle/wrapper/", "src/"]
+
+[classification]
+source_extensions = [".java"]
+production_directories = ["src/main"]
+test_directories = ["src/test"]
+documentation_extensions = [".md"]
+documentation_files = ["README.md", "AGENTS.md", "ROADMAP.md"]
+documentation_directories = []
